@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31205.134
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "MagangCoba", "MagangCoba\MagangCoba.vbproj", "{7664FD1F-0C9C-49E2-83E7-3319975AFBF4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{4B00F80D-51EF-4207-8B9B-E96A3E564CB3}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7664FD1F-0C9C-49E2-83E7-3319975AFBF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7664FD1F-0C9C-49E2-83E7-3319975AFBF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7664FD1F-0C9C-49E2-83E7-3319975AFBF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7664FD1F-0C9C-49E2-83E7-3319975AFBF4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6138D4C5-DCA2-4EF7-87B9-F029EE0844D9}
+	EndGlobalSection
+EndGlobal

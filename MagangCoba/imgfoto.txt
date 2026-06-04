@@ -1,0 +1,24 @@
+Introduction
+
+Officially launched in February 2012, the Raspberry Pi personal computer took the world by storm,
+selling out the 10,000 available units immediately. It is an inexpensive credit card—sized exposed
+circuit board, a fully programmable PC running the free open source Linux operating system. The
+Raspberry Pi can connect to the Internet, can be plugged into a TV, and costs around $35.
+
+Originally created to spark schoolchildren’s interest in computers, the Raspberry Pi has caught the
+attention of home hobbyist, entrepreneurs, and educators worldwide. Estimates put the sales figures
+around | million units as of February 2013.
+
+The official programming language of the Raspberry Pi is Python. Python is a flexible programming
+language that runs on almost any platform. Thus, a program can be created on a Windows PC or Mac
+and run on the Raspberry Pi and vice versa. Python is an elegant, reliable, powerful, and very popular
+programming language. Making Python the official programming language of the popular Raspberry Pi
+was genius.
+
+Programming with Python
+
+The goal of this book is to help guide both students and hobbyists through using the Python
+programming language on a Raspberry Pi. You don’t need to have any programming experience to
+benefit from this book; we walk through all the necessary steps in getting your Python programs up
+and running!
+

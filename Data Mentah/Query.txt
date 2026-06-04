@@ -1,0 +1,184 @@
+KeretaTB
+
+InputKeretaQuery
+INSERT INTO KeretaTB
+                         (keretaid, nama, katkeretaid, qrcode, last_audit, last_maintenance, last_judgement)
+VALUES        (?, ?, ?, ?, ?, ?, ?)
+
+
+UpdateQRQuery
+UPDATE       KeretaTB
+SET                qrcode = ?
+WHERE        (keretaid = ?)
+
+
+DeleteKeretaQuery
+DELETE FROM KeretaTB
+WHERE        (keretaid = ?)
+
+
+FillHarian, GetDataHarian
+SELECT        keretaid, nama, katkeretaid, qrcode, last_audit, last_maintenance, last_judgement
+FROM            KeretaTB
+WHERE        (last_audit <> ?)
+
+
+FillPeriodik, GetDataPeriodik
+SELECT        keretaid, nama, katkeretaid, qrcode, last_audit, last_maintenance, last_judgement
+FROM            KeretaTB
+WHERE        (last_audit < ?)
+
+
+UpdateLastAuditJudgeQuery
+UPDATE       KeretaTB
+SET                last_audit = ?, last_judgement = ?
+WHERE        (keretaid = ?)
+
+
+UpdateLastMainjudgeQuery
+UPDATE       KeretaTB
+SET                last_maintenance = ?, last_judgement = ?
+WHERE        (keretaid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+KatKeretaTB
+
+InputKatKeretaQuery
+INSERT INTO KatKeretaTB
+                         (katkeretaid, namaseksi, nama, tmotorid, format_nokereta, gambarsam, gambardep, gambariso, panjang, lebar, tinggi, diameter_cm, diameter_inch, jenis_roda, level_stok, kapasitas, kebutuhan, jumlah_aktual, selisih, asal, 
+                         tujuan, drawing_number)
+VALUES        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+
+
+UpdateKatKeretaQuery
+UPDATE       KatKeretaTB
+SET                namaseksi = ?, nama = ?, tmotorid = ?, format_nokereta = ?, gambarsam = ?, gambardep = ?, gambariso = ?, panjang = ?, lebar = ?, tinggi = ?, diameter_cm = ?, diameter_inch = ?, jenis_roda = ?, level_stok = ?, kapasitas = ?, 
+                         kebutuhan = ?, jumlah_aktual = ?, selisih = ?, asal = ?, tujuan = ?, drawing_number = ?
+WHERE        (katkeretaid = ?)
+
+
+DeleteKatKeretaQuery
+DELETE FROM KatKeretaTB
+WHERE        (katkeretaid = ?)
+
+
+UpdateJumlahSelisihQuery
+UPDATE       KatKeretaTB
+SET                jumlah_aktual = ?, selisih = ?
+WHERE        (katkeretaid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+UserTB
+
+LoginQuery
+SELECT        COUNT(*) AS Expr1, userid, [password]
+FROM            UserTB
+GROUP BY userid, [password]
+HAVING        (userid = ?) AND ([password] = ?)
+
+
+TambahUserQuery
+INSERT INTO UserTB
+                         (userid, namapanggil, namalengkap, posisi, [password])
+VALUES        (?, ?, ?, ?, ?)
+
+UbahUserQuery
+UPDATE       UserTB
+SET                namapanggil = ?, namalengkap = ?
+WHERE        (userid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+ToolsTB
+
+InsertToolsQuery
+INSERT INTO ToolsTB
+                         (toolsid, nama, gambar, stok, satuan, minstok, maxstok)
+VALUES        (?, ?, ?, ?, ?, ?, ?)
+
+
+UpdateToolsQuery
+UPDATE       ToolsTB
+SET                nama = ?, gambar = ?, satuan = ?, minstok = ?, maxstok = ?
+WHERE        (toolsid = ?)
+
+
+DeleteToolsQuery
+DELETE FROM ToolsTB
+WHERE        (toolsid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+AuditTB
+
+InsertAuditQuery
+INSERT INTO AuditTB
+                         (auditid, jaudit, nama, tipe, keretaid, tanggalaudit, userid, namalengkap, hasil_judge)
+VALUES        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+
+
+UpdateHasilJudgeQuery
+UPDATE       AuditTB
+SET                hasil_judge = ?
+WHERE        (auditid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+AuditDetTB
+
+InsertAuditDetQuery
+INSERT INTO AuditDetTB
+                         (auditid, judgementid, grade, nama, findings, judge)
+VALUES        (?, ?, ?, ?, ?, ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+MaintenanceTB
+
+FillInput, GetDataInput
+SELECT        maintenanceid, jmaintenance, nama, tipe, keretaid, tanggalmaintenence, userid, namalengkap, hasil_judge
+FROM            MaintenanceTB
+WHERE        (hasil_judge = 'NG') AND (jmaintenance = ?)
+
+
+InsertMainAuditQuery
+INSERT INTO MaintenanceTB
+                         (maintenanceid, nama, tipe, keretaid, jmaintenance, hasil_judge)
+VALUES        (?, ?, ?, ?, ?, ?)
+
+
+UpdateMaintenanceQuery
+UPDATE       MaintenanceTB
+SET                tanggalmaintenence = ?, userid = ?, namalengkap = ?, hasil_judge = ?
+WHERE        (maintenanceid = ?)
+
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+
+MaintenanceDetTB
+
+InsertMainAuditQuery
+INSERT INTO MaintenanceDetTB
+                         (maintenanceid, judgementid, grade, nama, findings, judge)
+VALUES        (?, ?, ?, ?, ?, ?)
+
+
+UpdateMaintenanceQuery
+UPDATE       MaintenanceDetTB
+SET                countermeasure = ?, toolsid = ?, namatools = ?, total = ?, judge = ?
+WHERE        (maintenanceid = ?) AND (judgementid = ?)
